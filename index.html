@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多人屏幕共享会议</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 用户名输入模态框 -->
+    <div id="username-modal" class="modal">
+        <div class="modal-content">
+            <h2>加入会议</h2>
+            <div class="form-group">
+                <label for="username-input">请输入用户名:</label>
+                <input type="text" id="username-input" placeholder="请输入您的用户名" required>
+            </div>
+            <div class="modal-buttons">
+                <button id="cancel-btn" class="btn btn-secondary">取消</button>
+                <button id="confirm-join-btn" class="btn btn-primary">确认加入</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 屏幕共享权限验证模态框 -->
+    <div id="screen-share-modal" class="modal">
+        <div class="modal-content">
+            <h2>屏幕共享权限验证</h2>
+            <div class="form-group">
+                <label for="share-username-input">请输入用户名:</label>
+                <input type="text" id="share-username-input" placeholder="请输入您的用户名" required>
+            </div>
+            <div class="form-group">
+                <label for="share-password-input">请输入密码:</label>
+                <input type="password" id="share-password-input" placeholder="请输入密码" required>
+            </div>
+            <div class="modal-buttons">
+                <button id="share-cancel-btn" class="btn btn-secondary">取消</button>
+                <button id="share-confirm-btn" class="btn btn-primary">确认共享</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1>多人屏幕共享会议</h1>
+            <div class="meeting-info">
+                <span id="participant-count">在线人数: 0</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- 左侧视频区域 -->
+            <div class="video-section">
+                <div class="video-container">
+                    <div class="main-video">
+                        <video id="main-video" autoplay playsinline></video>
+                        <div class="video-info">
+                            <span class="username">主讲人</span>
+                            <span class="audio-indicator"><i class="mic-icon"></i></span>
+                        </div>
+                        <!-- 实时字幕区域 -->
+                        <div class="captions-container" id="captions-container">
+                            <div class="captions" id="captions">
+                                <span id="captions-text">实时字幕将显示在这里...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="participants-grid" id="participants-grid">
+                        <!-- 参会者视频将动态添加到这里 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧参会成员列表 -->
+            <div class="participants-section">
+                <div class="participants-header">
+                    <h3>参会成员</h3>
+                    <button id="toggle-participants-btn" class="toggle-btn">
+                        <span class="toggle-icon">▼</span>
+                    </button>
+                </div>
+                <div id="participants-list-container" class="participants-list-container">
+                    <ul id="participants-list" class="participants-list">
+                        <!-- 参会成员将动态添加到这里 -->
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <div class="control-panel">
+            <button id="join-btn" class="btn btn-primary">加入会议</button>
+            <button id="share-screen-btn" class="btn btn-secondary">共享屏幕</button>
+            <button id="toggle-mic-btn" class="btn btn-secondary">关闭麦克风</button>
+            <button id="toggle-speaker-btn" class="btn btn-secondary">关闭扬声器</button>
+            <button id="toggle-captions-btn" class="btn btn-secondary">开启字幕</button>
+            <button id="toggle-fullscreen-btn" class="btn btn-secondary">全屏模式</button>
+            <button id="leave-btn" class="btn btn-danger">离开会议</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
